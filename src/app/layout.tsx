@@ -26,7 +26,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://rana-pratap-singh-portfolio.vercel.app"
+).replace(/\/$/, "");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: "Rana Pratap Singh — Full Stack Developer",
   description:
     "Portfolio of Rana Pratap Singh — Full Stack Developer in Lucknow, India building scalable systems, resilient APIs, and applied AI applications.",
@@ -34,6 +43,7 @@ export const metadata: Metadata = {
     title: "Rana Pratap Singh — Full Stack Developer",
     description:
       "Engineering low-latency full-stack systems, compliant FinTech APIs, and applied AI platforms.",
+    url: siteUrl,
     type: "website",
     images: [
       {
