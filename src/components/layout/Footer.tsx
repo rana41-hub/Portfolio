@@ -1,3 +1,4 @@
+import { BackToTopLink } from '@/components/ui/BackToTopLink';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { IstClock } from '@/components/ui/IstClock';
 import { FOOTER_CONTENT, SOCIAL_LINKS } from '@/data/portfolio';
@@ -77,9 +78,7 @@ export function Footer() {
           <span>
             {FOOTER_CONTENT.locationLabel} &bull; <IstClock />
           </span>
-          <a href="#top" className="back-top">
-            Back to top &uarr;
-          </a>
+          <BackToTopLink />
         </div>
       </div>
     </footer>

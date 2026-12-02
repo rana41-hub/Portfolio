@@ -43,9 +43,20 @@ export function Navbar() {
   }, [isDrawerOpen]);
 
   return (
-    <header className="nav-wrap" id="top">
+    <header className="nav-wrap">
       <div className="nav-pill">
-        <a href="#top" className="pill-brand" aria-label="Rana Pratap Singh Home">
+        <a
+          href="#top"
+          className="pill-brand"
+          aria-label="Rana Pratap Singh Home"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({
+              top: 0,
+              behavior: isReducedMotion ? 'auto' : 'smooth',
+            });
+          }}
+        >
           <span className="pulse-dot" aria-hidden="true" />
           <span>RPS</span>
         </a>

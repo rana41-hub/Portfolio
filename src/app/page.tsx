@@ -10,6 +10,7 @@ import { ToolkitSection } from '@/components/sections/ToolkitSection';
 export default function Home() {
   return (
     <>
+      <div id="top" />
       <Navbar />
       <main>
         <HeroSection />
