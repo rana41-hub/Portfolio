@@ -29,7 +29,7 @@ export const HERO_CONTENT = {
   eyebrow: 'FULL STACK DEVELOPER \u2022 IN',
   nameLines: ['RANA', 'PRATAP', 'SINGH'] as const,
   bio: 'Engineering low-latency full-stack systems, compliant FinTech APIs, and applied AI platforms built for real-world scale.',
-  ctaLabel: 'View Shipped Work \u2192',
+  ctaLabel: 'View My Work \u2192',
   ctaHref: '#work',
   statement:
     'From multimodal AI apps to regulatory KYC pipelines\u2014every interface, API contract, and data layer ships production-hardened.',
@@ -206,6 +206,6 @@ export const FOOTER_CONTENT = {
 
 export const SOCIAL_LINKS: readonly SocialLinkItem[] = [
   { label: 'GitHub', href: 'https://github.com/rana41-hub' },
-  { label: 'LinkedIn', href: 'www.linkedin.com/in/ranapratapsingh41' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ranapratapsingh41/' },
   { label: 'X / Twitter', href: 'https://x.com/singhrana41?s=11' },
 ];

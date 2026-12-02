@@ -132,13 +132,15 @@
 .hero-watermark {
   position: absolute;
   top: clamp(1.2rem, 4vw, 3.5rem);
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
   width: 100%;
   text-align: center;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(4.5rem, 15vw, 13rem);
+  font-size: clamp(3.25rem, 14.5vw, 13rem);
   line-height: 0.88;
   letter-spacing: -0.04em;
   color: transparent;
