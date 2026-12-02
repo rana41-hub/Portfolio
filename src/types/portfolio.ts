@@ -78,6 +78,18 @@ export interface SocialLinkItem {
   readonly href: string;
 }
 
+export interface CertificateItem {
+  readonly id: string;
+  readonly title: string;
+  readonly issuer: string;
+  readonly category: string;
+  readonly date: string;
+  readonly credentialId?: string;
+  readonly credentialUrl?: string;
+  readonly imagePath: string;
+  readonly isBadge?: boolean;
+}
+
 export interface SwarmCursor {
   x: number;
   y: number;

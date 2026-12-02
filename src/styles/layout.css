@@ -140,6 +140,13 @@ footer[id] {
   }
 }
 
+@media (min-width: 860px) and (max-width: 1020px) {
+  .nav-links a {
+    padding: 0.55rem 0.55rem;
+    font-size: 0.68rem;
+  }
+}
+
 /* Hero Section Layout & 3D Stage */
 .hero {
   position: relative;
@@ -568,4 +575,51 @@ footer[id] {
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 0.75rem;
   margin-bottom: 1.5rem;
+}
+
+/* Certifications Grids & Modal Details */
+.certs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .certs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.badges-strip {
+  margin-top: 2.75rem;
+}
+
+.badges-strip-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .badges-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cert-modal-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }

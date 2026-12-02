@@ -21,6 +21,7 @@ export const NAV_LINKS: readonly NavLinkItem[] = [
   { label: 'Work', href: '#work' },
   { label: 'Philosophy', href: '#philosophy' },
   { label: 'Stack', href: '#stack' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
 
