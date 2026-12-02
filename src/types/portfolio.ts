@@ -1,4 +1,4 @@
-export type ProjectKey = 'mindforge' | 'prakash' | 'petroflow' | 'wind';
+export type ProjectKey = 'vorldx' | 'college-discovery';
 
 export interface PortfolioMeta {
   readonly name: string;
@@ -42,6 +42,8 @@ export interface ProjectCardRow {
   readonly statValue: string;
   readonly statLabel: string;
   readonly year: string;
+  readonly repoUrl?: string;
+  readonly liveUrl?: string;
 }
 
 export interface ProjectItem {
@@ -51,6 +53,8 @@ export interface ProjectItem {
   readonly metrics: readonly (readonly [string, string])[];
   readonly highlights: readonly string[];
   readonly stack: readonly string[];
+  readonly repoUrl?: string;
+  readonly liveUrl?: string;
 }
 
 export interface TimelineItem {

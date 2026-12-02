@@ -73,6 +73,34 @@ export function ShippedWorkSection() {
                     <li key={pill}>{pill}</li>
                   ))}
                 </ul>
+                {(row.liveUrl || row.repoUrl) && (
+                  <div className="project-row-links">
+                    {row.liveUrl && (
+                      <a
+                        href={row.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link-pill project-link-live"
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                      >
+                        Live Deployment &#8599;
+                      </a>
+                    )}
+                    {row.repoUrl && (
+                      <a
+                        href={row.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link-pill"
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                      >
+                        GitHub Repo &#8599;
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
               <div className="row-stat">
                 <strong className="stat-num">{row.statValue}</strong>

@@ -2,134 +2,80 @@ import type { ProjectCardRow, ProjectItem, ProjectKey } from '@/types/portfolio'
 
 export const SHIPPED_SECTION_HEADER = {
   tag: '02 // PRODUCTION DEPLOYMENTS',
-  titleLine1: "THINGS I'VE",
-  titleLine2: 'SHIPPED.',
+  titleLine1: "PROJECTS I'VE",
+  titleLine2: 'BUILT',
   subtext:
-    'Production-grade applications, edge AI systems, and regulatory APIs. Click any row to inspect architecture details.',
+    'Production-grade full-stack applications and enterprise systems. Click any row to inspect architecture details.',
 } as const;
 
 export const SHIPPED_PROJECT_ROWS: readonly ProjectCardRow[] = [
   {
-    key: 'mindforge',
-    wfLabel: 'PRJ_MINDFORGE',
-    ariaLabel: 'Inspect MINDFORGE_PARAM architecture details',
-    kicker: 'MULTIMODAL AI // MOBILE PLATFORM',
-    title: 'MINDFORGE_PARAM',
+    key: 'vorldx',
+    wfLabel: 'PRJ_VORLDX',
+    ariaLabel: 'Inspect VorldX Attendance Management System architecture details',
+    kicker: 'ENTERPRISE FULL-STACK // WEB & MOBILE',
+    title: 'VORLDX ATTENDANCE',
     description:
-      'Cross-platform Flutter & Node.js/Express multimodal AI mobile app integrating Gemini reasoning, document OCR, and bilingual speech modules.',
-    techPills: ['Flutter', 'Node.js', 'Express', 'Gemini API', 'OCR'],
-    statValue: '99.2%',
-    statLabel: 'OCR + AI Accuracy',
+      'Enterprise-grade, full-stack employee attendance tracking, policy calculation, and leave management system featuring an Admin Web Portal, REST Backend, and Employee Mobile App.',
+    techPills: ['Admin Web', 'Employee Mobile', 'Node.js', 'REST API', 'Policy Engine'],
+    statValue: '3-Tier',
+    statLabel: 'Web + Mobile + API',
     year: '2026',
+    repoUrl: 'https://github.com/rana41-hub/vorldx-attendance',
   },
   {
-    key: 'prakash',
-    wfLabel: 'PRJ_PRAKASH',
-    ariaLabel: 'Inspect PRAKASH-AI architecture details',
-    kicker: 'EDGE COMPUTING // IOT ASSISTANT',
-    title: 'PRAKASH-AI',
+    key: 'college-discovery',
+    wfLabel: 'PRJ_COLLEGE_DISCOVERY',
+    ariaLabel: 'Inspect College Discovery Platform architecture details',
+    kicker: 'FULL-STACK WEB // NEXT.JS & PRISMA',
+    title: 'COLLEGE DISCOVERY PLATFORM',
     description:
-      'Edge-computing vernacular smart-home assistant engineered for offline-first voice commands and automated energy-saving device workflows.',
-    techPills: ['Python', 'Edge AI', 'SQLite', 'IoT Rules'],
-    statValue: '<45ms',
-    statLabel: 'Edge Response',
+      'Full-stack college search, comparison, and course fee discovery platform built with Next.js App Router, Prisma ORM, user authentication, and saved shortlists.',
+    techPills: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
+    statValue: 'Live',
+    statLabel: 'Vercel Production',
     year: '2026',
-  },
-  {
-    key: 'petroflow',
-    wfLabel: 'PRJ_PETROFLOW',
-    ariaLabel: 'Inspect PETROFLOW ENGINE architecture details',
-    kicker: 'FINTECH // COMPLIANCE ENGINE',
-    title: 'PETROFLOW ENGINE',
-    description:
-      'Regulatory KYC, PESO compliance verification, and split-payment onboarding REST API architecture for high-trust merchant workflows.',
-    techPills: ['Django', 'REST APIs', 'React.js', 'KYC Engine'],
-    statValue: '100%',
-    statLabel: 'Automated KYC',
-    year: '2026',
-  },
-  {
-    key: 'wind',
-    wfLabel: 'PRJ_WIND_ML',
-    ariaLabel: 'Inspect WIND PREDICTOR architecture details',
-    kicker: 'APPLIED ML // ANALYTICS',
-    title: 'WIND PREDICTOR',
-    description:
-      'Time-series machine learning wind energy forecasting pipeline predicting turbine output, paired with an interactive analytical dashboard.',
-    techPills: ['PyTorch', 'Python', 'React.js', 'Forecasting'],
-    statValue: 'R\u00B2 0.96',
-    statLabel: 'Forecast Score',
-    year: '2025',
+    repoUrl: 'https://github.com/rana41-hub/College-Discovery-Platform',
+    liveUrl: 'https://college-discovery-platform-five.vercel.app',
   },
 ];
 
 export const PROJECTS: Record<ProjectKey, ProjectItem> = {
-  mindforge: {
-    category: 'MULTIMODAL AI // MOBILE PLATFORM',
-    title: 'MindForge_Param',
+  vorldx: {
+    category: 'ENTERPRISE FULL-STACK // WEB & MOBILE',
+    title: 'VorldX Attendance Management System',
     summary:
-      'Cross-platform Flutter & Node.js/Express multimodal AI mobile platform unifying Gemini reasoning, document OCR, and bilingual speech workflows.',
+      'Enterprise-grade, full-stack employee attendance tracking, policy calculation, and leave management system featuring an Admin Web Portal, REST Backend, and Employee Mobile App.',
     metrics: [
-      ['99.2%', 'OCR + AI Accuracy'],
-      ['Flutter + Node', 'Architecture'],
-      ['2026', 'Shipped'],
+      ['3-Tier', 'Web, Mobile & API'],
+      ['24/7', 'Attendance & Leave'],
+      ['2026', 'Architecture'],
     ],
     highlights: [
-      'Stateless Node.js/Express orchestration layer streaming structured Gemini responses to mobile clients.',
-      'Optical character recognition (OCR) pipelines for camera-captured documents and contextual Q&A.',
-      'Bilingual speech-to-text and voice synthesis modules with resilient offline caching.',
+      'Multi-surface system combining an admin web dashboard, employee mobile app, and centralized backend API.',
+      'Automated attendance policy calculation engine handling check-ins, shift rules, and leave approval workflows.',
+      'Role-based employee profile management and audit-ready attendance reporting.',
     ],
-    stack: ['Flutter', 'Dart', 'Node.js', 'Express', 'Gemini API', 'OCR', 'Speech AI'],
+    stack: ['Admin Web', 'Employee Mobile', 'Node.js', 'REST API', 'Policy Engine'],
+    repoUrl: 'https://github.com/rana41-hub/vorldx-attendance',
   },
-  prakash: {
-    category: 'EDGE COMPUTING // IOT ASSISTANT',
-    title: 'PRAKASH-AI',
+  'college-discovery': {
+    category: 'FULL-STACK WEB // NEXT.JS & PRISMA',
+    title: 'College Discovery Platform',
     summary:
-      'Edge-computing vernacular smart-home assistant engineered for offline-first voice automation and automated energy-saving device workflows.',
+      'Full-stack college search, comparison, and course fee discovery platform built with Next.js App Router, Prisma ORM, user authentication, and saved shortlists.',
     metrics: [
-      ['<45ms', 'Edge Response'],
-      ['Vernacular', 'Voice Engine'],
-      ['2026', 'Shipped'],
+      ['Live', 'Vercel Deployment'],
+      ['Prisma', 'Course & Fee Schema'],
+      ['2026', 'Full-Stack App'],
     ],
     highlights: [
-      'Low-footprint local intent parsing for vernacular voice commands on constrained edge hardware.',
-      'Automated rule engine profiling appliance usage and triggering energy-saving schedules.',
-      'Embedded SQLite backing device state and telemetry logs for zero-latency local recovery.',
+      'Interactive college listing and detail pages with per-course fee structures and skeleton loading states.',
+      'Side-by-side college comparison engine with authenticated user accounts and saved college shortlists.',
+      'Type-safe Prisma data layer deployed continuously on Vercel.',
     ],
-    stack: ['Python', 'Edge AI', 'SQLite', 'IoT Automation', 'Speech Processing'],
-  },
-  petroflow: {
-    category: 'FINTECH // COMPLIANCE ENGINE',
-    title: 'PetroFlow Engine',
-    summary:
-      'Regulatory KYC, PESO compliance verification, and split-payment onboarding REST API architecture for high-trust merchant workflows.',
-    metrics: [
-      ['100%', 'Automated KYC'],
-      ['Split-Pay', 'REST Routing'],
-      ['2026', 'Shipped'],
-    ],
-    highlights: [
-      'Multi-stage state machines enforcing document verification, PESO license checks, and audit trails.',
-      'Split-payment REST endpoints with idempotency keys and deterministic ledger reconciliation.',
-      'Operator review portal in React.js surfacing verification bottlenecks and compliance status.',
-    ],
-    stack: ['Django', 'Python', 'React.js', 'REST APIs', 'KYC Engine', 'SQLite'],
-  },
-  wind: {
-    category: 'APPLIED ML // ANALYTICS',
-    title: 'Wind Predictor',
-    summary:
-      'Time-series machine learning wind energy forecasting pipeline predicting turbine output from meteorological data with an analytical dashboard.',
-    metrics: [
-      ['R\u00B2 0.96', 'Forecast Score'],
-      ['PyTorch', 'Model Core'],
-      ['2025', 'Shipped'],
-    ],
-    highlights: [
-      'Feature engineering pipelines normalizing wind speed, air density, and directional shear vectors.',
-      'Trained PyTorch regression models forecasting short- and medium-horizon megawatt output.',
-      'Exposed forecasts via lightweight API to an interactive dashboard comparing predicted vs. actual curves.',
-    ],
-    stack: ['PyTorch', 'Python', 'React.js', 'Data Pipelines', 'REST APIs'],
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
+    repoUrl: 'https://github.com/rana41-hub/College-Discovery-Platform',
+    liveUrl: 'https://college-discovery-platform-five.vercel.app',
   },
 };
