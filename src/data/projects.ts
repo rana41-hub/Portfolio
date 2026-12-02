@@ -23,21 +23,7 @@ export const SHIPPED_PROJECT_ROWS: readonly ProjectCardRow[] = [
     year: '2026',
     repoUrl: 'https://github.com/rana41-hub/vorldx-attendance',
   },
-  {
-    key: 'college-discovery',
-    wfLabel: 'PRJ_COLLEGE_DISCOVERY',
-    ariaLabel: 'Inspect College Discovery Platform architecture details',
-    kicker: 'FULL-STACK WEB // NEXT.JS & PRISMA',
-    title: 'COLLEGE DISCOVERY PLATFORM',
-    description:
-      'Full-stack college search, comparison, and course fee discovery platform built with Next.js App Router, Prisma ORM, user authentication, and saved shortlists.',
-    techPills: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
-    statValue: 'Live',
-    statLabel: 'Vercel Production',
-    year: '2026',
-    repoUrl: 'https://github.com/rana41-hub/College-Discovery-Platform',
-    liveUrl: 'https://college-discovery-platform-five.vercel.app',
-  },
+
 ];
 
 export const PROJECTS: Record<ProjectKey, ProjectItem> = {
@@ -56,7 +42,7 @@ export const PROJECTS: Record<ProjectKey, ProjectItem> = {
       'Automated attendance policy calculation engine handling check-ins, shift rules, and leave approval workflows.',
       'Role-based employee profile management and audit-ready attendance reporting.',
     ],
-    stack: ['Admin Web', 'Employee Mobile', 'Node.js', 'REST API', 'Policy Engine'],
+    stack: ['Admin Web', 'Employee Mobile', 'Node.js', 'REST API', 'Policy Engine', 'React Native'],
     repoUrl: 'https://github.com/rana41-hub/vorldx-attendance',
   },
   'college-discovery': {

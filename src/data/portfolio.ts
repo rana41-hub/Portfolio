@@ -12,8 +12,8 @@ import type {
 export const PORTFOLIO_META: PortfolioMeta = {
   name: 'Rana Pratap Singh',
   role: 'Full Stack Developer',
-  location: 'Lucknow, India',
-  email: 'ranapratapsingh.dev@gmail.com',
+  location: 'India',
+  email: 'raghuvanshiranapratapsingh@gmail.com',
   timeZone: 'Asia/Kolkata',
 };
 
@@ -26,14 +26,14 @@ export const NAV_LINKS: readonly NavLinkItem[] = [
 
 export const HERO_CONTENT = {
   watermark: 'PORTFOLIO',
-  eyebrow: 'FULL STACK DEVELOPER \u2022 LUCKNOW, IN',
+  eyebrow: 'FULL STACK DEVELOPER \u2022 IN',
   nameLines: ['RANA', 'PRATAP', 'SINGH'] as const,
   bio: 'Engineering low-latency full-stack systems, compliant FinTech APIs, and applied AI platforms built for real-world scale.',
   ctaLabel: 'View Shipped Work \u2192',
   ctaHref: '#work',
   statement:
-    'From Flutter multimodal AI apps to regulatory KYC pipelines\u2014every interface, API contract, and data layer ships production-hardened.',
-  hudTop: '[ FULL STACK ARCHITECT ]',
+    'From multimodal AI apps to regulatory KYC pipelines\u2014every interface, API contract, and data layer ships production-hardened.',
+  hudTop: '[ FULL STACK ENGINEER ]',
   hudBottom: '[ AI // SYSTEMS ]',
   portraitAlt: 'Rana Pratap Singh \u2014 Full Stack Developer in a black suit',
 } as const;
@@ -48,10 +48,9 @@ export const MARQUEE_ITEMS: readonly string[] = [
   'PYTHON',
   'REACT.JS',
   'NODE.JS',
-  'DJANGO',
-  'FLUTTER',
-  'PYTORCH',
-  'SQLITE',
+  'TYPESCRIPT',
+  'EXPRESS.JS',
+  'POSTGRESQL',
   'FIREBASE',
   'REST APIS',
 ];
@@ -112,18 +111,10 @@ export const EXPERIENCE_CONTENT = {
 export const TIMELINE_ITEMS: readonly TimelineItem[] = [
   {
     wfLabel: 'EXP_01',
-    role: 'Co-Founder & Full Stack Engineer',
-    org: 'MindForge',
+    role: 'Full Stack Engineer Intern',
+    org: 'VorldX',
     description:
-      'Leading full-stack architecture and delivery of multimodal AI mobile products across Flutter clients, Node.js orchestration, OCR, and Gemini inference.',
-    period: '2026',
-  },
-  {
-    wfLabel: 'EXP_02',
-    role: 'Software Engineering Intern',
-    org: 'FinTech & Onboarding Systems',
-    description:
-      'Engineered regulatory KYC & PESO verification pipelines, idempotent webhook handlers, and split-payment REST APIs for merchant onboarding.',
+      'Building full-stack architecture and delivery of multimodal AI mobile and web products across React +Flutter clients, Node.js orchestration, OCR, and Gemini inference.',
     period: '2026',
   },
   {
@@ -132,16 +123,16 @@ export const TIMELINE_ITEMS: readonly TimelineItem[] = [
     org: 'BBD, Lucknow',
     description:
       'Coursework and systems research in data structures, operating systems, database internals, computer networks, and applied machine learning.',
-    period: '2022\u20132026',
+    period: '2024\u20132028',
   },
 ];
 
 export const MANIFESTO_CONTENT = {
   tag: '04 // ENGINEERING CREED',
-  titleLines: ['LESS TALK.', 'MORE', 'DEPLOYS.'] as const,
+  titleLines: ['LESS TALK.', 'MORE', 'PRODUCTS.'] as const,
   copy: "Architecture decks don't serve users\u2014deployed, monitored, fault-tolerant software does. I ship tight feedback loops, clean contracts, and real benchmarks over slideware.",
   cardKicker: '// PRODUCTION RULE #01',
-  cardQuote: "IF IT ISN'T IN PRODUCTION, IT'S JUST A RUMOUR.",
+  cardQuote: "IF IT ISN'T PRODUCTION READY, IT'S JUST A RUMOUR.",
 } as const;
 
 export const TOOLKIT_CONTENT = {
@@ -167,7 +158,7 @@ export const TOOLKIT_CARDS: readonly ToolkitCardItem[] = [
     title: 'Backend & APIs',
     description:
       'Resilient REST services, auth boundaries, payment routing, and regulatory verification workflows.',
-    techPills: ['Node.js', 'Express', 'Django', 'REST APIs'],
+    techPills: ['Node.js', 'Express', 'REST APIs'],
   },
   {
     wfLabel: 'STK_AIML',
@@ -183,7 +174,7 @@ export const TOOLKIT_CARDS: readonly ToolkitCardItem[] = [
     title: 'Mobile Development',
     description:
       'Cross-platform mobile apps with native hardware access, offline caching, and fluid gestures.',
-    techPills: ['Flutter', 'Dart', 'Offline-First', 'Media APIs'],
+    techPills: ['REACT NATIVE', 'Offline-First', 'Media APIs'],
   },
   {
     wfLabel: 'STK_DATA',
@@ -199,7 +190,7 @@ export const TOOLKIT_CARDS: readonly ToolkitCardItem[] = [
     title: 'Developer Tooling',
     description:
       'Disciplined version control, API contract testing, structured debugging, and CI environments.',
-    techPills: ['Git / GitHub', 'Linux / CLI', 'Postman', 'VS Code'],
+    techPills: ['Git / GitHub', 'Postman', 'VS Code', 'Antigravity', 'Claude Code'],
   },
 ];
 
@@ -207,14 +198,14 @@ export const FOOTER_CONTENT = {
   tag: '06 // INITIATE COLLABORATION',
   titleLines: ["LET'S BUILD", 'SOMETHING', 'BOLD.'] as const,
   description:
-    'Available for full-stack engineering roles, AI product builds, and technical collaborations from Lucknow, India.',
+    'Available for full-stack engineering roles, AI product builds, and technical collaborations .',
   vortexCaption: 'THE BUILD TEAM IS ALREADY HERE',
   signatureText: 'RANA PRATAP SINGH',
-  locationLabel: 'LUCKNOW, IN',
+  locationLabel: 'INDIA',
 } as const;
 
 export const SOCIAL_LINKS: readonly SocialLinkItem[] = [
-  { label: 'GitHub', href: 'https://github.com/ranapratapsingh-dev' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rana-pratap-singh-dev' },
-  { label: 'X / Twitter', href: 'https://x.com/ranapratap_dev' },
+  { label: 'GitHub', href: 'https://github.com/rana41-hub' },
+  { label: 'LinkedIn', href: 'www.linkedin.com/in/ranapratapsingh41' },
+  { label: 'X / Twitter', href: 'https://x.com/singhrana41?s=11' },
 ];
