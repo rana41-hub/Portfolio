@@ -98,6 +98,8 @@
   letter-spacing: 0.08em;
   min-height: 40px;
   padding-right: 0.25rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-links a {
@@ -170,6 +172,8 @@
   border: 1px solid var(--border-pill);
   border-radius: var(--radius-pill);
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: border-color 180ms ease, color 180ms ease;
 }
 
@@ -200,9 +204,16 @@
 }
 
 @media (max-width: 480px) {
+  .pill-brand {
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    padding-right: 0;
+  }
+
   .agentic-toggle {
     padding: 0 0.55rem;
-    font-size: 0.62rem;
+    font-size: 0.58rem;
+    gap: 0.35rem;
   }
 }
 
@@ -220,7 +231,28 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 160ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+@media (max-width: 480px) {
+  .pill-cta {
+    padding: 0 0.75rem;
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .agentic-toggle {
+    padding: 0 0.45rem;
+    font-size: 0.54rem;
+  }
+
+  .pill-cta {
+    padding: 0 0.6rem;
+    font-size: 0.6rem;
+  }
 }
 
 .pill-cta:hover {
@@ -422,6 +454,11 @@
   color: #FFF;
   border: 1px solid var(--accent);
   box-shadow: 0 0 26px rgba(239, 68, 68, 0.42);
+  max-width: 100%;
+  text-align: center;
+  word-break: break-word;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
 }
 
 .btn-pill-crimson:hover {
