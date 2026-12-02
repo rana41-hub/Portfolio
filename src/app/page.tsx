@@ -1,8 +1,25 @@
-import HomeClient from "@/components/HomeClient";
-import { preload } from "react-dom";
+import { Footer } from '@/components/layout/Footer';
+import { Navbar } from '@/components/layout/Navbar';
+import { ExperienceSection } from '@/components/sections/ExperienceSection';
+import { HeroSection } from '@/components/sections/HeroSection';
+import { ManifestoSection } from '@/components/sections/ManifestoSection';
+import { PhilosophySection } from '@/components/sections/PhilosophySection';
+import { ShippedWorkSection } from '@/components/sections/ShippedWorkSection';
+import { ToolkitSection } from '@/components/sections/ToolkitSection';
 
 export default function Home() {
-  preload("/optimized-hero.mp4", { as: "video", fetchPriority: "high" });
-
-  return <HomeClient />;
+  return (
+    <>
+      <Navbar />
+      <main>
+        <HeroSection />
+        <PhilosophySection />
+        <ShippedWorkSection />
+        <ExperienceSection />
+        <ManifestoSection />
+        <ToolkitSection />
+        <Footer />
+      </main>
+    </>
+  );
 }

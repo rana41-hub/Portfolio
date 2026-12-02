@@ -1,0 +1,39 @@
+/* Design Tokens — Colors, Typography, Spacing, Radii, Motion & Z-Index Scale */
+:root {
+  --bg: #050505;
+  --surface: #0D0D0D;
+  --surface-hover: #121212;
+  --glass-bg: rgba(15, 15, 15, 0.8);
+  --drawer-bg: rgba(12, 12, 12, 0.96);
+  --border: #1F1F1F;
+  --border-pill: #262626;
+  --grid-line: #141414;
+
+  --text: #FFFFFF;
+  --muted: #9CA3AF;
+  --dim: #4B5563;
+
+  --accent: #EF4444;
+  --accent-hover: #DC2626;
+  --accent-glow: rgba(239, 68, 68, 0.38);
+  --accent-border: rgba(239, 68, 68, 0.28);
+  --cyan-border: rgba(56, 189, 248, 0.6);
+  --emerald: #22C55E;
+
+  --font-display: var(--font-space-grotesk), 'Space Grotesk', system-ui, sans-serif;
+  --font-body: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+
+  --container-max: 1260px;
+  --grid-size: 48px;
+  --sticky-top: 6rem;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --z-nav: 40;
+  --z-drawer: 42;
+  --z-preloader: 45;
+  --z-canvas: 50;
+  --z-modal: 60;
+}

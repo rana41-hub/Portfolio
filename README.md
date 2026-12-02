@@ -1,101 +1,75 @@
-<h1 align="center">Rana Pratap Singh Portfolio</h1>
+# Rana Pratap Singh — Full Stack Developer Portfolio
 
-<p align="center">
-  A modern, responsive portfolio website showcasing my work as a <strong>Full Stack Developer</strong>.
-</p>
+Developer portfolio built with **Next.js 16 (App Router)**, **React 19**, and **TypeScript**, featuring a custom **WebGL 1.0 depth-displacement 3D portrait**, a **multi-cursor HTML5 `<canvas>` wireframe assembly engine**, modular CSS3 design tokens, and full `prefers-reduced-motion` + keyboard accessibility support.
 
-<hr/>
+---
 
-<h2>📌 About</h2>
+## Architecture & Highlights
 
-<p>
-  This is my personal portfolio website where I present my skills, projects, certifications, and experience.
-  The site focuses on <strong>clean UI</strong>, <strong>smooth animations</strong>, and
-  <strong>performance-driven engineering</strong>.
-</p>
+- **WebGL 2.5D/3D Portrait (`usePortraitWebGL`):** Custom GLSL vertex & fragment shaders sampling `public/images/profile.png` and `public/images/profile-depth.png` for mouse parallax, finite-difference normal estimation, crimson rim lighting, and cool-white specular highlights, with an automatic `<img>` fallback if WebGL is unavailable or reduced motion is enabled.
+- **Multi-Cursor Wireframe Swarm (`useWireframeSwarm`):** Full-viewport `<canvas>` engine (`34` desktop / `12` mobile cursors, DPR-capped at `2`) orchestrating the 900ms preloader orbit & burst, `IntersectionObserver`-staggered `[data-wireframe]` bounding-box tracing, and the footer `#swarm-dock` vortex.
+- **4-Plane 3D HUD Stage & Tilt (`useTilt3D`):** `0.08` lerp mouse-tilt on the portrait rig and `#manifesto-card` with viewport gating and `visibilitychange` pausing.
+- **Accessible Interactions:** Scroll-linked word illumination (`PhilosophySection`), one-shot cubic ease-out `0% → 100%` execution counter (`ExperienceSection`), portaled project detail dialog with `Tab` focus trap and background `inert` isolation (`ProjectModal` + `useFocusTrap`), clipboard email copy, live `Asia/Kolkata` IST clock, and responsive mobile navigation drawer.
 
-<hr/>
+---
 
-<h2>🛠️ Tech Stack</h2>
+## Directory Structure
 
-<ul>
-  <li>React 18</li>
-  <li>TypeScript</li>
-  <li>Vite</li>
-  <li>Tailwind CSS</li>
-  <li>Framer Motion</li>
-  <li>GSAP</li>
-  <li>Three.js / WebGL</li>
-  <li>Git & GitHub</li>
-  <li>Vercel</li>
-</ul>
+```text
+Portfolio/
+├── public/
+│   └── images/
+│       ├── profile.png                  # Hero 3D portrait diffuse image
+│       └── profile-depth.png            # Hero WebGL depth map texture
+├── src/
+│   ├── app/
+│   │   ├── globals.css                  # Ordered modular CSS entry
+│   │   ├── icon.svg                     # SVG favicon
+│   │   ├── layout.tsx                   # Root layout, next/font/google, Metadata & AgenticProvider
+│   │   ├── page.tsx                     # Server Component composing sections
+│   │   └── robots.ts                    # App Router /robots.txt
+│   ├── components/
+│   │   ├── effects/                     # Preloader, WireframeSwarmCanvas, WireframeSwarmLayer
+│   │   ├── layout/                      # Navbar, Footer
+│   │   ├── sections/                    # Hero, Philosophy, ShippedWork, Experience, Manifesto, Toolkit
+│   │   └── ui/                          # CopyEmailButton, IstClock, MarqueeStrip, ProjectModal
+│   ├── context/
+│   │   └── AgenticContext.tsx           # Agentic Mode preference & reactive prefers-reduced-motion
+│   ├── data/                            # Typed portfolio metadata & projects dataset
+│   ├── hooks/                           # usePortraitWebGL, useTilt3D, useWireframeSwarm, useFocusTrap
+│   ├── lib/shaders/                     # Custom WebGL GLSL shaders
+│   ├── styles/                          # tokens.css, base.css, layout.css, components.css
+│   └── types/                           # TypeScript interfaces
+├── next.config.ts
+├── tsconfig.json
+└── package.json
+```
 
-<hr/>
+---
 
-<h2>🚀 Getting Started</h2>
+## Getting Started
 
-<h3>Prerequisites</h3>
+### Prerequisites
+- **Node.js** v20+
+- **npm**
 
-<ul>
-  <li>Node.js (v16 or higher)</li>
-  <li>npm or yarn</li>
-</ul>
-
-<hr/>
-
-<h3>📥 Clone the repository</h3>
-
-<pre>
-git clone &lt;repository-url&gt;
-cd portfolio
-</pre>
-
-<hr/>
-
-<h3>📦 Install dependencies</h3>
-
-<pre>
+### Install & Run Locally
+```bash
 npm install
-</pre>
-
-<hr/>
-
-<h3>▶️ Start the development server</h3>
-
-<pre>
 npm run dev
-</pre>
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-<p>
-  Open <a href="http://localhost:3000" target="_blank">http://localhost:3000</a> in your browser.
-</p>
-
-<hr/>
-
-<h2>🏗️ Building for Production</h2>
-
-<pre>
+### Quality & Production Build
+```bash
+npx tsc --noEmit
+npm run lint
 npm run build
-</pre>
+npm run start
+```
 
-<hr/>
+---
 
-<h2>✨ Features</h2>
+## Deployment
 
-<ul>
-  <li>Fully responsive design</li>
-  <li>Smooth animations and transitions</li>
-  <li>Glassmorphism UI elements</li>
-  <li>Project case studies with detailed views</li>
-  <li>Skills and certifications sections</li>
-  <li>Contact section with social links</li>
-  <li>Auto-deployed using Vercel</li>
-</ul>
-
-<hr/>
-
-<h2>📄 License</h2>
-
-<p>
-  © 2026 Rana Pratap Singh. All rights reserved.
-</p>
+Configured for seamless deployment on **Vercel** using the standard **Next.js** framework preset (`npm run build`).

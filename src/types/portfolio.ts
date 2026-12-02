@@ -1,0 +1,90 @@
+export type ProjectKey = 'mindforge' | 'prakash' | 'petroflow' | 'wind';
+
+export interface PortfolioMeta {
+  readonly name: string;
+  readonly role: string;
+  readonly location: string;
+  readonly email: string;
+  readonly timeZone: string;
+}
+
+export interface NavLinkItem {
+  readonly label: string;
+  readonly href: string;
+}
+
+export interface HeroMetric {
+  readonly value: string;
+  readonly suffix: string;
+  readonly label: string;
+}
+
+export interface IlluminationSegment {
+  readonly text: string;
+  readonly accent: boolean;
+}
+
+export interface PrincipleCardItem {
+  readonly wfLabel: string;
+  readonly meta: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+export interface ProjectCardRow {
+  readonly key: ProjectKey;
+  readonly wfLabel: string;
+  readonly ariaLabel: string;
+  readonly kicker: string;
+  readonly title: string;
+  readonly description: string;
+  readonly techPills: readonly string[];
+  readonly statValue: string;
+  readonly statLabel: string;
+  readonly year: string;
+}
+
+export interface ProjectItem {
+  readonly category: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly metrics: readonly (readonly [string, string])[];
+  readonly highlights: readonly string[];
+  readonly stack: readonly string[];
+}
+
+export interface TimelineItem {
+  readonly wfLabel: string;
+  readonly role: string;
+  readonly org: string;
+  readonly description: string;
+  readonly period: string;
+}
+
+export interface ToolkitCardItem {
+  readonly wfLabel: string;
+  readonly meta: string;
+  readonly title: string;
+  readonly description: string;
+  readonly techPills: readonly string[];
+}
+
+export interface SocialLinkItem {
+  readonly label: string;
+  readonly href: string;
+}
+
+export interface SwarmCursor {
+  x: number;
+  y: number;
+  tx: number;
+  ty: number;
+  color: string;
+  label: string;
+  showLabel: boolean;
+  el: Element | null;
+  corner: number;
+  angle: number;
+  ring: number;
+  speed: number;
+}
