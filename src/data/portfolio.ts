@@ -102,28 +102,53 @@ export const PRINCIPLES: readonly PrincipleCardItem[] = [
 ];
 
 export const EXPERIENCE_CONTENT = {
-  tag: '03 // EXECUTION VELOCITY',
-  titleLine1: 'FAST HANDS.',
-  titleLine2: 'REAL RESULTS.',
+  tag: '03 // EXPERIENCE',
+  titleLine1: 'WORK',
+  titleLine2: 'EXPERIENCE.',
   subtext:
+    'Production engineering internships, full-stack delivery velocity, and core computer science training.',
+  velocityTag: 'EXECUTION VELOCITY',
+  velocityTitleLine1: 'FAST HANDS.',
+  velocityTitleLine2: 'REAL RESULTS.',
+  velocitySubtext:
     'Zero-to-one product sprints, hardened backend pipelines, and measurable production reliability.',
 } as const;
 
 export const TIMELINE_ITEMS: readonly TimelineItem[] = [
   {
     wfLabel: 'EXP_01',
+    kind: 'work',
+    badgeLabel: 'WORK EXPERIENCE',
     role: 'Full Stack Engineer Intern',
     org: 'VorldX',
     description:
-      'Building full-stack architecture and delivery of multimodal AI mobile and web products across React +Flutter clients, Node.js orchestration, OCR, and Gemini inference.',
+      'Building full-stack architecture and delivery of multimodal AI mobile and web products across React + Flutter clients, Node.js orchestration, OCR, and Gemini inference.',
+    highlights: [
+      'Engineered cross-surface React web interfaces and Flutter mobile flows connected via resilient Node.js orchestration APIs.',
+      'Integrated automated OCR pipelines and Gemini AI inference directly into production user workflows.',
+    ],
+    tags: ['React', 'Flutter', 'Node.js', 'REST APIs', 'OCR', 'Gemini AI'],
     period: '2026',
   },
   {
     wfLabel: 'EDU_01',
+    kind: 'education',
+    badgeLabel: 'EDUCATION',
     role: 'B.Tech, Computer Science & Engineering',
     org: 'BBD, Lucknow',
     description:
       'Coursework and systems research in data structures, operating systems, database internals, computer networks, and applied machine learning.',
+    highlights: [
+      'Core systems focus on algorithms, OS architecture, database storage engines, and network protocols.',
+      'Applying machine learning and distributed architecture principles to real-world web and backend software.',
+    ],
+    tags: [
+      'Data Structures',
+      'Operating Systems',
+      'Database Internals',
+      'Computer Networks',
+      'Applied ML',
+    ],
     period: '2024\u20132028',
   },
 ];

@@ -224,7 +224,6 @@ export function useWireframeSwarm({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const wfEls = Array.from(document.querySelectorAll('[data-wireframe]'));
     const dock = document.getElementById('swarm-dock');
     const footer = document.getElementById('contact');
 
@@ -234,7 +233,7 @@ export function useWireframeSwarm({
     };
 
     const revealAll = () => {
-      wfEls.forEach(reveal);
+      document.querySelectorAll('[data-wireframe]').forEach(reveal);
       hasCompletedIntroRef.current = true;
       phaseCallbackRef.current?.('done');
     };
@@ -269,6 +268,8 @@ export function useWireframeSwarm({
     const cursors: SwarmCursor[] = [];
     const builds = new Map<Element, BuildMeta>();
     const revealed = new WeakSet<Element>();
+    const observedEls = new Set<Element>();
+    const queuedRevealEls = new Set<Element>();
     const pendingTimers = new Set<ReturnType<typeof setTimeout>>();
 
     const scheduleTimer = (fn: () => void, ms: number) => {
@@ -358,6 +359,19 @@ export function useWireframeSwarm({
       });
     };
 
+    const observeWireframeEl = (el: Element) => {
+      if (
+        disposed ||
+        revealed.has(el) ||
+        el.getAttribute('data-wf-revealed') === 'true' ||
+        observedEls.has(el)
+      ) {
+        return;
+      }
+      observedEls.add(el);
+      wfObs.observe(el);
+    };
+
     const wfObs = new IntersectionObserver(
       (entries) => {
         let idx = 0;
@@ -365,16 +379,35 @@ export function useWireframeSwarm({
           if (!e.isIntersecting) continue;
           const target = e.target;
           wfObs.unobserve(target);
+          observedEls.delete(target);
           const delay = idx++ * 70;
           if (delay) {
-            scheduleTimer(() => startBuild(target), delay);
+            queuedRevealEls.add(target);
+            scheduleTimer(() => {
+              queuedRevealEls.delete(target);
+              startBuild(target);
+            }, delay);
           } else {
             startBuild(target);
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' },
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' },
     );
+
+    const mutObs = new MutationObserver((mutations) => {
+      if (disposed || introPhase) return;
+      for (const m of mutations) {
+        for (const node of m.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          if (node.matches('[data-wireframe]')) {
+            observeWireframeEl(node);
+          }
+          node.querySelectorAll('[data-wireframe]').forEach(observeWireframeEl);
+        }
+      }
+    });
+    mutObs.observe(document.body, { childList: true, subtree: true });
 
     let footerObs: IntersectionObserver | null = null;
     if (footer) {
@@ -414,11 +447,9 @@ export function useWireframeSwarm({
           scheduleTimer(() => {
             phaseCallbackRef.current?.('done');
           }, PRELOADER_DONE_DELAY_MS);
-          wfEls.forEach((el) => {
-            if (el.getAttribute('data-wf-revealed') !== 'true') {
-              wfObs.observe(el);
-            }
-          });
+          document
+            .querySelectorAll('[data-wireframe]')
+            .forEach(observeWireframeEl);
         }
         rafId = requestAnimationFrame(step);
         return;
@@ -469,6 +500,13 @@ export function useWireframeSwarm({
 
     const stop = () => {
       clearTimers();
+      if (!disposed && queuedRevealEls.size > 0) {
+        const pending = Array.from(queuedRevealEls);
+        queuedRevealEls.clear();
+        pending.forEach(observeWireframeEl);
+      } else {
+        queuedRevealEls.clear();
+      }
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;
@@ -503,11 +541,9 @@ export function useWireframeSwarm({
     applyCanvasSize();
     if (!introPhase) {
       phaseCallbackRef.current?.('done');
-      wfEls.forEach((el) => {
-        if (el.getAttribute('data-wf-revealed') !== 'true') {
-          wfObs.observe(el);
-        }
-      });
+      document
+        .querySelectorAll('[data-wireframe]')
+        .forEach(observeWireframeEl);
     }
     start();
 
@@ -516,6 +552,8 @@ export function useWireframeSwarm({
       stop();
       if (resizeTimer !== null) clearTimeout(resizeTimer);
       wfObs.disconnect();
+      mutObs.disconnect();
+      observedEls.clear();
       if (footerObs) footerObs.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);

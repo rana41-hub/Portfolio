@@ -5,9 +5,9 @@ import type {
 } from '@/types/portfolio';
 
 export const CONTRIBUTIONS_SECTION_HEADER = {
-  tag: '02B // ENGINEERING CONTRIBUTIONS',
-  titleLine1: 'PROJECTS I HAVE',
-  titleLine2: 'CONTRIBUTED IN',
+  tag: '02B // PRODUCTION ENGINEERING',
+  titleLine1: 'PRODUCTION',
+  titleLine2: 'CONTRIBUTIONS',
   subtext:
     'Multi-tenant production backends, RBAC security boundaries, compliance pipelines, and automated test suites engineered in collaborative teams.',
 } as const;

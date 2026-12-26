@@ -76,9 +76,13 @@ export interface ProjectItem {
 
 export interface TimelineItem {
   readonly wfLabel: string;
+  readonly kind: 'work' | 'education';
+  readonly badgeLabel: string;
   readonly role: string;
   readonly org: string;
   readonly description: string;
+  readonly highlights: readonly string[];
+  readonly tags: readonly string[];
   readonly period: string;
 }
 
