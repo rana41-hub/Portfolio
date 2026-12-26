@@ -1,6 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { CertificationsSection } from '@/components/sections/CertificationsSection';
+import { ContributedProjectsSection } from '@/components/sections/ContributedProjectsSection';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { ManifestoSection } from '@/components/sections/ManifestoSection';
@@ -17,6 +18,7 @@ export default function Home() {
         <HeroSection />
         <PhilosophySection />
         <ShippedWorkSection />
+        <ContributedProjectsSection />
         <ExperienceSection />
         <ManifestoSection />
         <ToolkitSection />

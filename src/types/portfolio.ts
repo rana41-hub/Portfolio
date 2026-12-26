@@ -1,5 +1,7 @@
 export type ProjectKey = 'vorldx' | 'college-discovery';
 
+export type ContributedProjectKey = 'vx-petrol-partner' | 'vorldx-quotation-mou';
+
 export interface PortfolioMeta {
   readonly name: string;
   readonly role: string;
@@ -33,6 +35,21 @@ export interface PrincipleCardItem {
 
 export interface ProjectCardRow {
   readonly key: ProjectKey;
+  readonly wfLabel: string;
+  readonly ariaLabel: string;
+  readonly kicker: string;
+  readonly title: string;
+  readonly description: string;
+  readonly techPills: readonly string[];
+  readonly statValue: string;
+  readonly statLabel: string;
+  readonly year: string;
+  readonly repoUrl?: string;
+  readonly liveUrl?: string;
+}
+
+export interface ContributedProjectRow {
+  readonly key: ContributedProjectKey;
   readonly wfLabel: string;
   readonly ariaLabel: string;
   readonly kicker: string;

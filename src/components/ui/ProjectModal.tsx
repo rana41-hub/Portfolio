@@ -8,9 +8,14 @@ import type { ProjectItem } from '@/types/portfolio';
 export interface ProjectModalProps {
   readonly project: ProjectItem | null;
   readonly onClose: () => void;
+  readonly showPendingRepo?: boolean;
 }
 
-export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+export default function ProjectModal({
+  project,
+  onClose,
+  showPendingRepo = false,
+}: ProjectModalProps) {
   const modalRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const isOpen = project !== null;
@@ -88,7 +93,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               ))}
             </ul>
           </div>
-          {(project?.liveUrl || project?.repoUrl) && (
+          {(project?.liveUrl ||
+            project?.repoUrl ||
+            (project && showPendingRepo)) && (
             <div className="modal-actions">
               {project.liveUrl && (
                 <a
@@ -100,7 +107,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   Live Deployment &#8599;
                 </a>
               )}
-              {project.repoUrl && (
+              {project.repoUrl ? (
                 <a
                   href={project.repoUrl}
                   target="_blank"
@@ -109,6 +116,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 >
                   View Source on GitHub &#8599;
                 </a>
+              ) : (
+                showPendingRepo && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary project-modal-btn-pending"
+                    aria-disabled="true"
+                    title="GitHub repository link pending"
+                  >
+                    GitHub Repo &#8599;
+                  </button>
+                )
               )}
             </div>
           )}
