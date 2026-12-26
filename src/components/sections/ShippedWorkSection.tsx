@@ -45,70 +45,113 @@ export function ShippedWorkSection() {
           <p className="section-sub">{SHIPPED_SECTION_HEADER.subtext}</p>
         </div>
 
-        <div className="shipped-rows">
-          {SHIPPED_PROJECT_ROWS.map((row) => (
-            <article
-              key={row.key}
-              className="shipped-row"
-              data-wireframe=""
-              data-wf-label={row.wfLabel}
-              data-project={row.key}
-              tabIndex={0}
-              role="button"
-              aria-label={row.ariaLabel}
-              onClick={() => setActiveProjectKey(row.key)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveProjectKey(row.key);
-                }
-              }}
-            >
-              <div className="row-main">
-                <div className="row-kicker">{row.kicker}</div>
-                <h3 className="row-title">{row.title}</h3>
-                <p className="row-desc">{row.description}</p>
-                <ul className="tech-pills">
-                  {row.techPills.map((pill) => (
-                    <li key={pill}>{pill}</li>
-                  ))}
-                </ul>
-                {(row.liveUrl || row.repoUrl) && (
-                  <div className="project-row-links">
-                    {row.liveUrl && (
-                      <a
-                        href={row.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link-pill project-link-live"
-                        onClick={(e) => e.stopPropagation()}
-                        onKeyDown={(e) => e.stopPropagation()}
-                      >
-                        Live Deployment &#8599;
-                      </a>
-                    )}
-                    {row.repoUrl && (
-                      <a
-                        href={row.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link-pill"
-                        onClick={(e) => e.stopPropagation()}
-                        onKeyDown={(e) => e.stopPropagation()}
-                      >
-                        GitHub Repo &#8599;
-                      </a>
-                    )}
+        <div className="spotlight-stack">
+          {SHIPPED_PROJECT_ROWS.map((row, index) => {
+            const detail = PROJECTS[row.key];
+            return (
+              <article
+                key={row.key}
+                className="card spotlight-card"
+                data-wireframe=""
+                data-wf-label={row.wfLabel}
+                data-project={row.key}
+                tabIndex={0}
+                role="button"
+                aria-label={row.ariaLabel}
+                onClick={() => setActiveProjectKey(row.key)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveProjectKey(row.key);
+                  }
+                }}
+              >
+                <div className="spotlight-bar">
+                  <div className="row-kicker spotlight-kicker">
+                    <span className="pulse-dot" aria-hidden="true" />
+                    <span>{row.kicker}</span>
                   </div>
-                )}
-              </div>
-              <div className="row-stat">
-                <strong className="stat-num">{row.statValue}</strong>
-                <span className="stat-lbl">{row.statLabel}</span>
-                <span className="stat-year">{row.year}</span>
-              </div>
-            </article>
-          ))}
+                  <span className="spotlight-index">
+                    {`FLAGSHIP_0${index + 1} // ${row.year}`}
+                  </span>
+                </div>
+
+                <div className="spotlight-grid">
+                  <div className="spotlight-main">
+                    <h3 className="row-title spotlight-title">{row.title}</h3>
+                    <p className="row-desc spotlight-desc">{row.description}</p>
+
+                    <ul className="spotlight-highlights">
+                      {detail.highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+
+                    <ul className="tech-pills">
+                      {row.techPills.map((pill) => (
+                        <li key={pill}>{pill}</li>
+                      ))}
+                    </ul>
+
+                    <div className="project-row-links spotlight-actions">
+                      <span className="project-link-pill project-link-inspect">
+                        Inspect Architecture &#8599;
+                      </span>
+                      {row.liveUrl && (
+                        <a
+                          href={row.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link-pill project-link-live"
+                          onClick={(e) => e.stopPropagation()}
+                          onKeyDown={(e) => e.stopPropagation()}
+                        >
+                          Live Deployment &#8599;
+                        </a>
+                      )}
+                      {row.repoUrl && (
+                        <a
+                          href={row.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link-pill"
+                          onClick={(e) => e.stopPropagation()}
+                          onKeyDown={(e) => e.stopPropagation()}
+                        >
+                          GitHub Repo &#8599;
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="spotlight-telemetry">
+                    <div className="spotlight-stat-hero">
+                      <strong className="stat-num spotlight-stat-num">
+                        {row.statValue}
+                      </strong>
+                      <span className="stat-lbl">{row.statLabel}</span>
+                    </div>
+
+                    <div className="spotlight-metrics-list">
+                      {detail.metrics.map(([value, label]) => (
+                        <div
+                          key={`${value}-${label}`}
+                          className="spotlight-metric-tile"
+                        >
+                          <strong>{value}</strong>
+                          <span>{label}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="spotlight-blueprint-foot">
+                      [ ARCHITECTURE // CLICK CARD FOR FULL SPECS ]
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 

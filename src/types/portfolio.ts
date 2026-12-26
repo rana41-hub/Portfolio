@@ -111,6 +111,16 @@ export interface CertificateItem {
   readonly isBadge?: boolean;
 }
 
+export interface TestimonialItem {
+  readonly wfLabel: string;
+  readonly indexTag: string;
+  readonly quote: string;
+  readonly badge: string;
+  readonly monogram: string;
+  readonly author: string;
+  readonly role: string;
+}
+
 export interface SwarmCursor {
   x: number;
   y: number;

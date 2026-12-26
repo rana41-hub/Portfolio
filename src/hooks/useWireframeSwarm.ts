@@ -372,6 +372,26 @@ export function useWireframeSwarm({
       wfObs.observe(el);
     };
 
+    const scanVisibleUnrevealed = () => {
+      if (disposed || introPhase || hidden) return;
+      const vh = window.innerHeight;
+      document.querySelectorAll('[data-wireframe]').forEach((el) => {
+        if (
+          revealed.has(el) ||
+          el.getAttribute('data-wf-revealed') === 'true'
+        ) {
+          return;
+        }
+        observeWireframeEl(el);
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && r.bottom > 12 && r.top < vh - 12) {
+          wfObs.unobserve(el);
+          observedEls.delete(el);
+          startBuild(el);
+        }
+      });
+    };
+
     const wfObs = new IntersectionObserver(
       (entries) => {
         let idx = 0;
@@ -397,14 +417,23 @@ export function useWireframeSwarm({
 
     const mutObs = new MutationObserver((mutations) => {
       if (disposed || introPhase) return;
+      let hasNewWireframe = false;
       for (const m of mutations) {
         for (const node of m.addedNodes) {
           if (!(node instanceof Element)) continue;
           if (node.matches('[data-wireframe]')) {
             observeWireframeEl(node);
+            hasNewWireframe = true;
           }
-          node.querySelectorAll('[data-wireframe]').forEach(observeWireframeEl);
+          const nested = node.querySelectorAll('[data-wireframe]');
+          if (nested.length > 0) {
+            nested.forEach(observeWireframeEl);
+            hasNewWireframe = true;
+          }
         }
+      }
+      if (hasNewWireframe && !hidden) {
+        scanVisibleUnrevealed();
       }
     });
     mutObs.observe(document.body, { childList: true, subtree: true });
@@ -520,6 +549,7 @@ export function useWireframeSwarm({
         stop();
       } else {
         start();
+        scanVisibleUnrevealed();
       }
     };
 

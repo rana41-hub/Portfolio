@@ -7,15 +7,19 @@ export interface MarqueeStripProps {
   readonly ariaHidden?: boolean;
 }
 
+const GROUP_COPIES = [0, 1, 2] as const;
+
 function MarqueeGroup({ hidden }: { readonly hidden?: boolean }) {
   return (
     <div className="marquee-group" aria-hidden={hidden || undefined}>
-      {MARQUEE_ITEMS.map((item) => (
-        <Fragment key={item}>
-          <span>{item}</span>
-          <span className="dot">&bull;</span>
-        </Fragment>
-      ))}
+      {GROUP_COPIES.map((copyIndex) =>
+        MARQUEE_ITEMS.map((item) => (
+          <Fragment key={`${copyIndex}-${item}`}>
+            <span>{item}</span>
+            <span className="dot">&bull;</span>
+          </Fragment>
+        )),
+      )}
     </div>
   );
 }

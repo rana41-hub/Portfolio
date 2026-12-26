@@ -7,6 +7,7 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { ManifestoSection } from '@/components/sections/ManifestoSection';
 import { PhilosophySection } from '@/components/sections/PhilosophySection';
 import { ShippedWorkSection } from '@/components/sections/ShippedWorkSection';
+import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
 import { ToolkitSection } from '@/components/sections/ToolkitSection';
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         <ManifestoSection />
         <ToolkitSection />
         <CertificationsSection />
+        <TestimonialsSection />
         <Footer />
       </main>
     </>

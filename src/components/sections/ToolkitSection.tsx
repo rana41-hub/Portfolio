@@ -1,4 +1,3 @@
-import { MarqueeStrip } from '@/components/ui/MarqueeStrip';
 import { TOOLKIT_CARDS, TOOLKIT_CONTENT } from '@/data/portfolio';
 
 export function ToolkitSection() {
@@ -40,8 +39,6 @@ export function ToolkitSection() {
           ))}
         </div>
       </div>
-
-      <MarqueeStrip className="marquee-bottom" ariaHidden />
     </section>
   );
 }
