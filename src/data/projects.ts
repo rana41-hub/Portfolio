@@ -12,9 +12,9 @@ export const SHIPPED_PROJECT_ROWS: readonly ProjectCardRow[] = [
   {
     key: 'vorldx',
     wfLabel: 'PRJ_VORLDX',
-    ariaLabel: 'Inspect VorldX Attendance Management System architecture details',
+    ariaLabel: 'Inspect Attendance Management System architecture details',
     kicker: 'ENTERPRISE FULL-STACK // WEB & MOBILE',
-    title: 'VORLDX ATTENDANCE',
+    title: 'ATTENDANCE MANAGEMENT SYSTEM',
     description:
       'Enterprise-grade, full-stack employee attendance tracking, policy calculation, and leave management system featuring an Admin Web Portal, REST Backend, and Employee Mobile App.',
     techPills: ['Admin Web', 'Employee Mobile', 'Node.js', 'REST API', 'Policy Engine'],
@@ -29,7 +29,7 @@ export const SHIPPED_PROJECT_ROWS: readonly ProjectCardRow[] = [
 export const PROJECTS: Record<ProjectKey, ProjectItem> = {
   vorldx: {
     category: 'ENTERPRISE FULL-STACK // WEB & MOBILE',
-    title: 'VorldX Attendance Management System',
+    title: 'Attendance Management System',
     summary:
       'Enterprise-grade, full-stack employee attendance tracking, policy calculation, and leave management system featuring an Admin Web Portal, REST Backend, and Employee Mobile App.',
     metrics: [

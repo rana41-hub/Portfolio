@@ -87,6 +87,258 @@
   }
 }
 
+/* Subtle GPU-Composited Text Reveals (Zero extra JS, transform + opacity only) */
+.js-agentic:not(.agentic-off) [data-wireframe] :where(
+  .role-eyebrow,
+  .name-stack > span,
+  .hero-bio,
+  .hero-statement,
+  .h-metric,
+  .section-tag,
+  .stacked-title,
+  .sticky-label,
+  .manifesto-title,
+  .footer-title,
+  .section-sub,
+  .manifesto-copy,
+  .footer-desc,
+  .card-meta,
+  .row-kicker,
+  .exp-card-head,
+  .cert-card-top,
+  .execution-banner-title,
+  .row-title,
+  .exp-role,
+  .principle-card h3,
+  .bento-card h3,
+  .cert-card h3,
+  .badge-card h3,
+  .tl-org,
+  .execution-sub,
+  .row-desc,
+  .exp-desc,
+  .principle-card p,
+  .bento-card p,
+  .cert-issuer,
+  .exp-highlights,
+  .tech-pills,
+  .project-row-links,
+  .cert-card-footer,
+  .row-stat,
+  .execution-banner-stat,
+  .crimson-kicker,
+  .crimson-quote,
+  .swarm-caption
+) {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 520ms var(--ease-reveal),
+    transform 520ms var(--ease-reveal);
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed :where(
+  .role-eyebrow,
+  .name-stack > span,
+  .hero-bio,
+  .hero-statement,
+  .h-metric,
+  .section-tag,
+  .stacked-title,
+  .sticky-label,
+  .manifesto-title,
+  .footer-title,
+  .section-sub,
+  .manifesto-copy,
+  .footer-desc,
+  .card-meta,
+  .row-kicker,
+  .exp-card-head,
+  .cert-card-top,
+  .execution-banner-title,
+  .row-title,
+  .exp-role,
+  .principle-card h3,
+  .bento-card h3,
+  .cert-card h3,
+  .badge-card h3,
+  .tl-org,
+  .execution-sub,
+  .row-desc,
+  .exp-desc,
+  .principle-card p,
+  .bento-card p,
+  .cert-issuer,
+  .exp-highlights,
+  .tech-pills,
+  .project-row-links,
+  .cert-card-footer,
+  .row-stat,
+  .execution-banner-stat,
+  .crimson-kicker,
+  .crimson-quote,
+  .swarm-caption
+) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed :where(
+  .role-eyebrow,
+  .section-tag,
+  .card-meta,
+  .row-kicker,
+  .exp-card-head,
+  .cert-card-top,
+  .crimson-kicker
+) {
+  transition-delay: 40ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed .name-stack > span:nth-child(1) {
+  transition-delay: 85ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed .name-stack > span:nth-child(2) {
+  transition-delay: 145ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed .name-stack > span:nth-child(3) {
+  transition-delay: 205ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed .hero-bio {
+  transition-delay: 255ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed .hero-statement {
+  transition-delay: 95ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed .h-metric:nth-child(1) {
+  transition-delay: 145ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed .h-metric:nth-child(2) {
+  transition-delay: 200ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed .h-metric:nth-child(3) {
+  transition-delay: 255ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed :where(
+  .stacked-title,
+  .sticky-label,
+  .manifesto-title,
+  .footer-title,
+  .execution-banner-title,
+  .row-title,
+  .exp-role,
+  .principle-card h3,
+  .bento-card h3,
+  .cert-card h3,
+  .badge-card h3,
+  .crimson-quote,
+  .row-stat,
+  .execution-banner-stat
+) {
+  transition-delay: 100ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed :where(
+  .tl-org,
+  .section-sub,
+  .manifesto-copy,
+  .footer-desc,
+  .execution-sub,
+  .row-desc,
+  .exp-desc,
+  .principle-card p,
+  .bento-card p,
+  .cert-issuer,
+  .swarm-caption
+) {
+  transition-delay: 160ms;
+}
+
+.js-agentic:not(.agentic-off) [data-wireframe].wf-revealed :where(
+  .exp-highlights,
+  .tech-pills,
+  .project-row-links,
+  .cert-card-footer
+) {
+  transition-delay: 210ms;
+}
+
+@media (hover: hover) {
+  .shipped-row .row-title,
+  .cert-card h3,
+  .badge-card h3 {
+    transition:
+      opacity 520ms var(--ease-reveal),
+      transform 220ms var(--ease-reveal),
+      color 200ms ease;
+  }
+
+  .js-agentic:not(.agentic-off) [data-wireframe].wf-revealed:hover :where(.row-title, h3),
+  .shipped-row:hover .row-title,
+  .cert-card:hover h3,
+  .badge-card:hover h3 {
+    transform: translate3d(4px, 0, 0);
+    transition-delay: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-agentic [data-wireframe] :where(
+    .role-eyebrow,
+    .name-stack > span,
+    .hero-bio,
+    .hero-statement,
+    .h-metric,
+    .section-tag,
+    .stacked-title,
+    .sticky-label,
+    .manifesto-title,
+    .footer-title,
+    .section-sub,
+    .manifesto-copy,
+    .footer-desc,
+    .card-meta,
+    .row-kicker,
+    .exp-card-head,
+    .cert-card-top,
+    .execution-banner-title,
+    .row-title,
+    .exp-role,
+    .principle-card h3,
+    .bento-card h3,
+    .cert-card h3,
+    .badge-card h3,
+    .tl-org,
+    .execution-sub,
+    .row-desc,
+    .exp-desc,
+    .principle-card p,
+    .bento-card p,
+    .cert-issuer,
+    .exp-highlights,
+    .tech-pills,
+    .project-row-links,
+    .cert-card-footer,
+    .row-stat,
+    .execution-banner-stat,
+    .crimson-kicker,
+    .crimson-quote,
+    .swarm-caption
+  ) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Navbar Brand, Links, Toggle & Pill CTA */
 .pill-brand {
   display: inline-flex;
